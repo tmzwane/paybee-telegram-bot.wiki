@@ -5,121 +5,6 @@ This is a laravel project integrated with a [Telegram](https://www.telegram.org/
 * Read [Telegram API](https://core.telegram.org/api) for creating a bot
 * Frontend site endpoint [base_url]/bot-config is restricted to configure the bot
 
-## SETTING UP THE PROJECT VIA GIT CLONE ON A LINUX VPS
-
-## Set up the VPS using Apache as the server
-
-SSH into your VPS, examples below are from a VPS running Ubuntu 18.04 Bionic
-Run the following commands:
-	
-	sudo apt update
-	sudo apt upgrade
-
-Change directory to Apache and copy the default vhost config to the one of your web app URL:
-
-	cd etc/apache2/sites-available/
-	cp 000-default.conf paybeetelbot.co.za.conf
-
-Enable the vhost config and restart apache:
-
-	sudo a2ensite paybeetelbot.co.za
-	systemctl reload apache2
-
-Edit the hosts file to add your web app URL:
-
-	nano /etc/hosts
-	xxx.xxx.xxx.xxx www.paybeetelbot.co.za
-
-
-Install certbot for SSL from Lets Encrypt:
-
-	sudo apt-get update
-    sudo apt-get install software-properties-common
-    sudo add-apt-repository universe
-    sudo add-apt-repository ppa:certbot/certbot
-    sudo apt-get install certbot python-certbot-apache
-    sudo certbot --apache
-
-Install NodeJS
-
-	sudo apt update
-	sudo apt-get install curl
-	curl -sL https://deb.nodesource.com/setup_12.x | sudo -E bash -
-	sudo apt-get install nodejs
-
-Install Composer
-
-	sudo apt update
-	sudo apt install curl php-cli php-mbstring git unzip
-	cd ~
-	curl -sS https://getcomposer.org/installer -o composer-setup.php
-	HASH="$(wget -q -O - https://composer.github.io/installer.sig)"
-	php -r "if (hash_file('SHA384', 'composer-setup.php') === '$HASH') { echo 'Installer verified'; } else { echo 'Installer corrupt'; unlink('composer-setup.php'); } echo PHP_EOL;"
-	sudo php composer-setup.php --install-dir=/usr/local/bin --filename=composer
-
-
-## Housekeeping
-
-Clone the project, on your terminal type the command:
-	
-	git clone https://github.com/tmzwane/paybee-telegram-bot.git
-
-Create the .env file, on your terminal type the command:
-
-	cp env_example .env
-
-Edit the .env to set options:
-
-	nano .env
-
-	```
-	1. TELEGRAM_BOT_TOKEN={Your Bot Token}
-	2. APP_URL={Your App URL}
-	... The rest is database configs according to your database settings
-	```
-
-I've used mysql for this setup, now to setup the database:
-
-	sudo mysql
-
-	create database homestead;
-
-	CREATE USER 'homestead'@'localhost' IDENTIFIED BY '@@@ViVa2019';
-
-	GRANT ALL PRIVILEGES ON homestead . * TO 'homestead'@'localhost';
-
-	FLUSH PRIVILEGES;
-
-	sudo apt-get install php7.2-mysql
-
-## Main Course
-
-Install updates using composer for all of the packages and dependencies at once, type in the following command in the terminal:
-
-	composer update
-
-Same thing for node packages:
-
-	npm install
-
-Now compile everything:
-
-	npm run dev
-
-Run migrate to create the databases:
-
-	php artisan migrate
-
-Set the webhook for the Telegram Bot:
-
-	https://paybeetelbot.co.za/set-hook
-
-If the hook already exists and pointing to wrong URL then unset it and set it with the correct URL:
-	
-	https://paybeetelbot.co.za/remove-hook
-
-	
-
 # FUTURE IMPROVEMENTS SUGGESTIONS
 References [Luno API]()
 
@@ -271,6 +156,93 @@ After executing the command. Some of the files known as Authentication scaffoldi
 `Illuminate\Database\QueryException  : could not find driver (SQL: select * from information_schema.tables where table_schema = homestead and table_name = migrations and table_type = 'BASE TABLE')`
 
 	 sudo apt-get install php7.2-mysql
+
+## SETTING UP THE PROJECT VIA GIT CLONE ON A LINUX VPS
+
+## Set up the VPS using Apache as the server
+
+SSH into your VPS, examples below are from a VPS running Ubuntu 18.04 Bionic
+Run the following commands:
+	
+	sudo apt update
+	sudo apt upgrade
+
+Change directory to Apache and copy the default vhost config to the one of your web app URL:
+
+	cd etc/apache2/sites-available/
+	cp 000-default.conf paybeetelbot.co.za.conf
+
+Enable the vhost config and restart apache:
+
+	sudo a2ensite paybeetelbot.co.za
+	systemctl reload apache2
+
+Edit the hosts file to add your web app URL:
+
+	nano /etc/hosts
+	xxx.xxx.xxx.xxx www.paybeetelbot.co.za
+
+
+Install certbot for SSL from Lets Encrypt:
+
+	sudo apt-get update
+    sudo apt-get install software-properties-common
+    sudo add-apt-repository universe
+    sudo add-apt-repository ppa:certbot/certbot
+    sudo apt-get install certbot python-certbot-apache
+    sudo certbot --apache
+
+Install NodeJS
+
+	sudo apt update
+	sudo apt-get install curl
+	curl -sL https://deb.nodesource.com/setup_12.x | sudo -E bash -
+	sudo apt-get install nodejs
+
+Install Composer
+
+	sudo apt update
+	sudo apt install curl php-cli php-mbstring git unzip
+	cd ~
+	curl -sS https://getcomposer.org/installer -o composer-setup.php
+	HASH="$(wget -q -O - https://composer.github.io/installer.sig)"
+	php -r "if (hash_file('SHA384', 'composer-setup.php') === '$HASH') { echo 'Installer verified'; } else { echo 'Installer corrupt'; unlink('composer-setup.php'); } echo PHP_EOL;"
+	sudo php composer-setup.php --install-dir=/usr/local/bin --filename=composer
+
+
+## Housekeeping
+
+Clone the project, on your terminal type the command:
+	
+	git clone https://github.com/tmzwane/paybee-telegram-bot.git
+
+Create the .env file, on your terminal type the command:
+
+	cp env_example .env
+
+Edit the .env to set options:
+
+	nano .env
+
+	```
+	1. TELEGRAM_BOT_TOKEN={Your Bot Token}
+	2. APP_URL={Your App URL}
+	... The rest is database configs according to your database settings
+	```
+
+I've used mysql for this setup, now to setup the database:
+
+	sudo mysql
+
+	create database homestead;
+
+	CREATE USER 'homestead'@'localhost' IDENTIFIED BY '@@@ViVa2019';
+
+	GRANT ALL PRIVILEGES ON homestead . * TO 'homestead'@'localhost';
+
+	FLUSH PRIVILEGES;
+
+	sudo apt-get install php7.2-mysql
 
 # ABOUT AUTHOR
 

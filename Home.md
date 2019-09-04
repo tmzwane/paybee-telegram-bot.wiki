@@ -8,7 +8,7 @@ This is a laravel project integrated with a [Telegram](https://www.telegram.org/
 # FUTURE IMPROVEMENTS SUGGESTIONS
 References [Luno API]()
 
-[ ] Get other currencies exchange rates against Bitcoin and Ethereum
+[ ] Get other currencies exchange rates against Bitcoin and Ethereum <br>
 [ ] Create wallet addresses for the users
 
 # SETTING UP THE PROJECT FROM SCRETCH
